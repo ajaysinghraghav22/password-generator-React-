@@ -1,0 +1,264 @@
+#root {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 2rem;
+  text-align: center;
+}
+/* App.css */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  transition: background-color 0.3s, color 0.3s;
+}
+
+.app {
+  min-height: 100vh;
+  min-width: 80vw;
+  border-radius: 20%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+.app.dark {
+  background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+  color: #fff;
+}
+
+.app.light {
+  background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+  color: #333;
+}
+
+.container {
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+  border-radius: 20px;
+  padding: 30px;
+  width: 100%;
+  max-width: 500px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+}
+
+.app.light .container {
+  background: rgba(255, 255, 255, 0.8);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+}
+
+h1 {
+  text-align: center;
+  margin-bottom: 10px;
+  font-size: 2.2rem;
+  background: linear-gradient(90deg, #4e54c8, #8f94fb);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.subtitle {
+  text-align: center;
+  margin-bottom: 30px;
+  opacity: 0.8;
+}
+
+.password-display {
+  display: flex;
+  margin-bottom: 20px;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+
+.password-input {
+  flex: 1;
+  padding: 15px 20px;
+  border: none;
+  font-size: 1.2rem;
+  background: rgba(255, 255, 255, 0.9);
+  color: #333;
+}
+
+.app.dark .password-input {
+  background: rgba(0, 0, 0, 0.2);
+  color: #fff;
+}
+
+.copy-btn {
+  padding: 0 20px;
+  border: none;
+  background: #4e54c8;
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.copy-btn:hover {
+  background: #3a3e9a;
+}
+
+.copy-btn.copied {
+  background: #4caf50;
+}
+
+.strength-meter {
+  margin-bottom: 25px;
+}
+
+.strength-label {
+  margin-bottom: 10px;
+  display: flex;
+  justify-content: space-between;
+}
+
+.strength-label span {
+  font-weight: bold;
+}
+
+.strength-label span.weak {
+  color: #ff4757;
+}
+
+.strength-label span.medium {
+  color: #ffa502;
+}
+
+.strength-label span.strong {
+  color: #2ed573;
+}
+
+.meter-bar {
+  height: 10px;
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 5px;
+  overflow: hidden;
+}
+
+.app.light .meter-bar {
+  background: rgba(0, 0, 0, 0.1);
+}
+
+.meter-fill {
+  height: 100%;
+  border-radius: 5px;
+  transition: width 0.3s;
+}
+
+.meter-fill.weak {
+  background: #ff4757;
+}
+
+.meter-fill.medium {
+  background: #ffa502;
+}
+
+.meter-fill.strong {
+  background: #2ed573;
+}
+
+.settings-panel {
+  margin-bottom: 25px;
+}
+
+.setting {
+  display: flex;
+  align-items: center;
+  margin-bottom: 15px;
+}
+
+.setting label {
+  margin-left: 10px;
+  flex: 1;
+}
+
+.setting input[type="range"] {
+  flex: 1;
+  height: 5px;
+  background: rgba(255, 255, 255, 0.2);
+  outline: none;
+  border-radius: 5px;
+}
+
+.app.light .setting input[type="range"] {
+  background: rgba(0, 0, 0, 0.1);
+}
+
+.setting input[type="range"]::-webkit-slider-thumb {
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #4e54c8;
+  cursor: pointer;
+}
+
+.setting input[type="checkbox"] {
+  width: 20px;
+  height: 20px;
+  accent-color: #4e54c8;
+}
+
+.generate-btn {
+  width: 100%;
+  padding: 15px;
+  border: none;
+  border-radius: 10px;
+  background: linear-gradient(90deg, #4e54c8, #8f94fb);
+  color: white;
+  font-size: 1.1rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: transform 0.3s, box-shadow 0.3s;
+  margin-bottom: 20px;
+}
+
+.generate-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(78, 84, 200, 0.4);
+}
+
+.theme-toggle {
+  text-align: center;
+}
+
+.theme-toggle button {
+  padding: 10px 15px;
+  border: none;
+  border-radius: 5px;
+  background: rgba(255, 255, 255, 0.1);
+  color: inherit;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+.app.light .theme-toggle button {
+  background: rgba(0, 0, 0, 0.1);
+}
+
+.theme-toggle button:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.app.light .theme-toggle button:hover {
+  background: rgba(0, 0, 0, 0.2);
+}
+
+@media (max-width: 600px) {
+  .container {
+    padding: 20px;
+  }
+  
+  h1 {
+    font-size: 1.8rem;
+  }
+  
+  .password-input {
+    font-size: 1rem;
+  }
+}
+
